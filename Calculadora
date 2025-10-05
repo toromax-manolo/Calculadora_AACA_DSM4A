@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="calculadora.MainPage"
+             BackgroundColor="Black">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+
+
+
+
+
+            <Grid RowDefinitions="*, Auto" Padding="15, 30, 15, 30" >
+
+                <Label x:Name="lblOperación" TextColor="White" Grid.Row="0" Text=""  FontSize="30" HorizontalTextAlignment="End" Margin="0, 50, 0, -50"/>
+                <Label x:Name="lblResultado" TextColor="White" Grid.Row="1" Text="0" FontSize="80" HorizontalTextAlignment="End" VerticalOptions="End" Margin="0, 50, 0, -10"/>
+
+            </Grid>
+
+
+            <Grid  >
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    
+                </Grid.ColumnDefinitions>
+
+
+                 
+                 <!-- Fila 1 -->
+                <Button Text="C"  x:Name="BtnLimpiar" Margin="3" BackgroundColor="#2C2C2C" TextColor="#FF8C00" Grid.Row="0" Grid.Column="0" Clicked="BtnLimpiar_Clicked" />
+                <Button Text="⌫" x:Name="BtnBorrar"  Margin="3" BackgroundColor="#2C2C2C" TextColor="#FF8C00" Grid.Row="0" Grid.Column="1" Clicked="BtnBorrar_Clicked"/>
+                <Button Text="%"  x:Name="BtnPor"     Margin="3" BackgroundColor="#2C2C2C" TextColor="#FF8C00" Grid.Row="0" Grid.Column="2" Clicked="operacionClicked"/>
+                <Button Text="÷"  x:Name="BtnDiv"     Margin="3" BackgroundColor="#2C2C2C" TextColor="#FF8C00" Grid.Row="0" Grid.Column="3" Clicked="operacionClicked"/>
+
+                <!-- Fila 2 -->
+                <Button Text="7" x:Name="Btn7" Margin="3" BackgroundColor="#2C2C2C" Grid.Row="1" Grid.Column="0" Clicked="BtnNumericoClicked"/>
+                <Button Text="8" x:Name="Btn8" Margin="3" BackgroundColor="#2C2C2C" Grid.Row="1" Grid.Column="1" Clicked="BtnNumericoClicked"/>
+                <Button Text="9" x:Name="Btn9" Margin="3" BackgroundColor="#2C2C2C" Grid.Row="1" Grid.Column="2" Clicked="BtnNumericoClicked"/>
+                <Button Text="×" x:Name="BtnMul" Margin="3" BackgroundColor="#2C2C2C" TextColor="#FF8C00" Grid.Row="1" Grid.Column="3" Clicked="operacionClicked"/>
+
+                <!-- Fila 3 -->
+                <Button Text="4" x:Name="Btn4" Margin="3" BackgroundColor="#2C2C2C" Grid.Row="2" Grid.Column="0" Clicked="BtnNumericoClicked"/>
+                <Button Text="5" x:Name="Btn5" Margin="3" BackgroundColor="#2C2C2C" Grid.Row="2" Grid.Column="1" Clicked="BtnNumericoClicked"/>
+                <Button Text="6" x:Name="Btn6" Margin="3" BackgroundColor="#2C2C2C" Grid.Row="2" Grid.Column="2" Clicked="BtnNumericoClicked"/>
+                <Button Text="−" x:Name="BtnRes" Margin="3" BackgroundColor="#2C2C2C" TextColor="#FF8C00" Grid.Row="2" Grid.Column="3" Clicked="operacionClicked"/>
+
+                <!-- Fila 4 -->
+                <Button Text="1" x:Name="Btn1" Margin="3" BackgroundColor="#2C2C2C" Grid.Row="3" Grid.Column="0" Clicked="BtnNumericoClicked"/>
+                <Button Text="2" x:Name="Btn2" Margin="3" BackgroundColor="#2C2C2C" Grid.Row="3" Grid.Column="1" Clicked="BtnNumericoClicked"/>
+                <Button Text="3" x:Name="Btn3" Margin="3" BackgroundColor="#2C2C2C" Grid.Row="3" Grid.Column="2" Clicked="BtnNumericoClicked"/>
+                <Button Text="+" x:Name="BtnSuma" Margin="3" BackgroundColor="#2C2C2C" TextColor="#FF8C00" Grid.Row="3" Grid.Column="3" Clicked="operacionClicked"/>
+
+                <!-- Fila 5 -->
+                <Button Text="0" x:Name="Btn0" Margin="3" BackgroundColor="#2C2C2C" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Clicked="BtnNumericoClicked"/>
+                <Button Text="." x:Name="BtnPunto" Margin="3" BackgroundColor="#2C2C2C" Grid.Row="4" Grid.Column="2" Clicked="BtnPunto_Clicked"/>
+                <Button Text="=" x:Name="BtnIgual" Margin="3" BackgroundColor="#FF8C00"  Grid.Row="4" Grid.Column="3" Clicked="BtnIgual_Clicked"/>
+
+
+
+
+
+
+
+            </Grid>
+            
+            
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
+using Java.Nio.Channels;
+
+namespace calculadora
+{
+    public partial class MainPage : ContentPage
+    {
+
+        double n1, n2;
+        public MainPage()
+        {
+            InitializeComponent();
+        }
+
+      
+
+        private void BtnLimpiar_Clicked(object sender, EventArgs e)
+        {
+            lblOperación.Text = "0";
+            lblOperación.Text = "";
+        }
+
+        private void BtnBorrar_Clicked(object sender, EventArgs e)
+        {
+            if (lblResultado.Text.Length > 1)
+            {
+                lblResultado.Text = lblResultado.Text.Remove(lblResultado.Text.Length - 1);
+            }
+            else
+            {
+                lblResultado.Text = "0";
+            }
+        }
+
+        private void BtnPor_Clicked(object sender, EventArgs e)
+        {
+
+        }
+
+        private void BtnDiv_Clicked(object sender, EventArgs e)
+        {
+
+        }
+        private void BtnNumericoClicked(object sender, EventArgs e)
+        {
+            Button boton = (Button)sender;
+            string numeroPresionado = boton.Text;
+
+            if (lblResultado.Text == "0")
+            {
+                lblResultado.Text = numeroPresionado;
+            }
+            else
+            {
+                lblResultado.Text = lblResultado.Text + numeroPresionado;
+            }
+        }
+
+
+        private void BtnMul_Clicked(object sender, EventArgs e)
+        {
+            lblOperación.Text = "x";
+        }
+
+       
+        private void BtnRes_Clicked(object sender, EventArgs e)
+        {
+            lblOperación.Text = "-";
+        }
+
+      
+
+        private void BtnSuma_Clicked(object sender, EventArgs e)
+        {
+            lblOperación.Text = "+";
+        }
+
+      
+
+        private void BtnPunto_Clicked(object sender, EventArgs e)
+        {
+            lblResultado.Text = lblResultado.Text + ",";
+        }
+        private void operacionClicked(object sender, EventArgs e)
+        {
+            if (lblResultado.Text.Contains("+") && !lblResultado.Text.EndsWith("+") || lblResultado.Text.Contains("-") && !lblResultado.Text.EndsWith("-") || lblResultado.Text.Contains("x") && !lblResultado.Text.EndsWith("x") || lblResultado.Text.Contains("÷") && !lblResultado.Text.EndsWith("÷") || lblResultado.Text.Contains("%") && !lblResultado.Text.EndsWith("%"))
+            {
+                Calcular();
+            }
+
+            Button boton = (Button)sender;
+            string operadorPresionado = boton.Text;
+
+            if (lblResultado.Text.EndsWith("+") || lblResultado.Text.EndsWith("-") || lblResultado.Text.EndsWith("x") || lblResultado.Text.EndsWith("÷") || lblResultado.Text.EndsWith("%"))
+            {
+                lblResultado.Text = lblResultado.Text.Remove(lblResultado.Text.Length - 1) + operadorPresionado;
+            }
+            else
+            {
+                lblResultado.Text = lblResultado.Text + operadorPresionado;
+            }
+        }
+
+        private void BtnIgual_Clicked(object sender, EventArgs e)
+        {
+            Calcular();
+        }
+        private void Calcular()
+        {
+            string texto = lblResultado.Text;
+
+            if (texto.Contains("+") && !texto.StartsWith("+"))
+            {
+                var partes = texto.Split('+');
+                n1 = Convert.ToDouble(partes[0].Trim());
+                n2 = Convert.ToDouble(partes[1].Trim());
+
+                lblOperación.Text = texto;
+                lblResultado.Text = Convert.ToString(n1 + n2);
+            }
+            else if (texto.Contains("−")) 
+            {
+                var partes = texto.Split('−');
+                n1 = Convert.ToDouble(partes[0].Trim());
+                n2 = Convert.ToDouble(partes[1].Trim());
+
+                lblOperación.Text = texto;
+                lblResultado.Text = Convert.ToString(n1 - n2);
+            }
+            else if (texto.Contains("x"))
+            {
+                var partes = texto.Split('x');
+                n1 = Convert.ToDouble(partes[0].Trim());
+                n2 = Convert.ToDouble(partes[1].Trim());
+
+                lblOperación.Text = texto;
+                lblResultado.Text = Convert.ToString(n1 * n2);
+            }
+            else if (texto.Contains("÷"))
+            {
+                var partes = texto.Split('÷');
+                n1 = Convert.ToDouble(partes[0].Trim());
+                n2 = Convert.ToDouble(partes[1].Trim());
+
+                if (n2 == 0)
+                {
+                    lblOperación.Text = texto;
+                    lblResultado.Text = "Math ERROR";
+                }
+                else
+                {
+                    lblOperación.Text = texto;
+                    lblResultado.Text = Convert.ToString(n1 / n2);
+                }
+            }
+            else if (texto.Contains("%"))
+            {
+                var partes = texto.Split('%');
+                if (partes.Length == 2)
+                {
+                    n1 = Convert.ToDouble(partes[0].Trim());
+                    n2 = Convert.ToDouble(partes[1].Trim());
+                    lblOperación.Text = texto;
+                    lblResultado.Text = Convert.ToString((n1 * n2) / 100);
+                }
+                else
+                {
+                    n1 = Convert.ToDouble(partes[0].Trim());
+                    lblOperación.Text = texto;
+                    lblResultado.Text = Convert.ToString(n1 / 100);
+                }
+            }
+        }
+    }
+
+}
+
+
+
+
+
